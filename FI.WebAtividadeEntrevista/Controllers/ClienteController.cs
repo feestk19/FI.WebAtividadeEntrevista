@@ -143,30 +143,57 @@ namespace WebAtividadeEntrevista.Controllers
             return View(model);
         }
 
-        [HttpPost]
-        public JsonResult ClienteList(int jtStartIndex = 0, int jtPageSize = 0, string jtSorting = null)
+        [HttpGet]
+        public JsonResult ClienteList(int page = 1, int pageSize = 10, string sortField = "Nome", string sortOrder = "ASC")
         {
             try
             {
-                int qtd = 0;
-                string campo = string.Empty;
-                string crescente = string.Empty;
-                string[] array = jtSorting.Split(' ');
+                page = page < 1 ? 1 : page;
+                pageSize = pageSize <= 0 ? 10 : pageSize;
 
-                if (array.Length > 0)
-                    campo = array[0];
+                string normalizedSort = NormalizarCampoOrdenacao(sortField);
+                bool crescente = !string.Equals(sortOrder, "DESC", StringComparison.InvariantCultureIgnoreCase);
 
-                if (array.Length > 1)
-                    crescente = array[1];
+                int inicio = (page - 1) * pageSize;
+                int total;
 
-                List<Cliente> clientes = new BoCliente().Pesquisa(jtStartIndex, jtPageSize, campo, crescente.Equals("ASC", StringComparison.InvariantCultureIgnoreCase), out qtd);
+                List<Cliente> clientes = new BoCliente().Pesquisa(inicio, pageSize, normalizedSort, crescente, out total);
 
-                //Return result to jTable
-                return Json(new { Result = "OK", Records = clientes, TotalRecordCount = qtd });
+                return Json(new
+                {
+                    data = clientes,
+                    pagination = new
+                    {
+                        page,
+                        pageSize,
+                        total
+                    }
+                }, JsonRequestBehavior.AllowGet);
             }
             catch (Exception ex)
             {
-                return Json(new { Result = "ERROR", Message = ex.Message });
+                Response.StatusCode = 500;
+                return Json(new { message = ex.Message }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+        private static string NormalizarCampoOrdenacao(string sortField)
+        {
+            if (string.IsNullOrWhiteSpace(sortField))
+                return "Nome";
+
+            switch (sortField.Trim().ToUpperInvariant())
+            {
+                case "EMAIL":
+                    return "Email";
+                case "CIDADE":
+                    return "Cidade";
+                case "SOBRENOME":
+                    return "Sobrenome";
+                case "CPF":
+                    return "CPF";
+                default:
+                    return "Nome";
             }
         }
     }

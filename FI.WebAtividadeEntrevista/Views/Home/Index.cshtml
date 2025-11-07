@@ -1,24 +1,80 @@
-﻿<div class="jumbotron">
-    <h1>ASP.NET</h1>
-    <p class="lead">ASP.NET is a free web framework for building great Web sites and Web applications using HTML, CSS, and JavaScript.</p>
-    <p><a href="https://asp.net" class="btn btn-primary btn-lg">Learn more &raquo;</a></p>
+@{
+    ViewBag.Title = "Dashboard";
+}
+
+<div class="page-hero text-center text-lg-start">
+    <span class="badge text-uppercase mb-3">Visão geral</span>
+    <h1>Bem-vindo ao Atlas CRM</h1>
+    <p>Gerencie clientes, acompanhe indicadores estratégicos e mantenha o relacionamento com mais agilidade em uma experiência totalmente redesenhada.</p>
+    <div class="d-flex flex-column flex-sm-row gap-3 mt-4 justify-content-center justify-content-lg-start">
+        <a href="@Url.Action("Index", "Cliente")" class="btn btn-gradient px-4">Explorar clientes</a>
+        <a href="@Url.Action("Incluir", "Cliente")" class="btn btn-outline-light px-4">Cadastrar novo cliente</a>
+    </div>
 </div>
-<div class="row">
-    <div class="col-md-4">
-        <h2>Getting started</h2>
-        <p>ASP.NET Web API is a framework that makes it easy to build HTTP services that reach
-        a broad range of clients, including browsers and mobile devices. ASP.NET Web API
-        is an ideal platform for building RESTful applications on the .NET Framework.</p>
-        <p><a class="btn btn-default" href="https://go.microsoft.com/fwlink/?LinkId=301870">Learn more &raquo;</a></p>
+
+<div class="glass-panel p-4 p-lg-5">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="metric-card h-100">
+                <h3>Clientes ativos</h3>
+                <strong>128</strong>
+                <small class="text-white-50">Crescimento de 12% nos últimos 90 dias</small>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="metric-card h-100">
+                <h3>Satisfação</h3>
+                <strong>92%</strong>
+                <small class="text-white-50">Pontuação média da última pesquisa NPS</small>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="metric-card h-100">
+                <h3>Tempo de resposta</h3>
+                <strong>2h 15min</strong>
+                <small class="text-white-50">Tempo médio para retorno de solicitações</small>
+            </div>
+        </div>
     </div>
-    <div class="col-md-4">
-        <h2>Get more libraries</h2>
-        <p>NuGet is a free Visual Studio extension that makes it easy to add, remove, and update libraries and tools in Visual Studio projects.</p>
-        <p><a class="btn btn-default" href="https://go.microsoft.com/fwlink/?LinkId=301871">Learn more &raquo;</a></p>
+
+    <div class="row g-4 mt-1">
+        <div class="col-lg-6">
+            <div class="glass-panel-light h-100 p-4">
+                <h3 class="h5 text-white mb-3">Próximas ações</h3>
+                <ul class="list-unstyled text-white-50 mb-0 d-flex flex-column gap-3">
+                    <li>
+                        <strong class="text-white d-block">Reunião de alinhamento</strong>
+                        <span>Agende um follow-up com a equipe de vendas para revisar novos leads.</span>
+                    </li>
+                    <li>
+                        <strong class="text-white d-block">Atualização cadastral</strong>
+                        <span>Revise documentos pendentes de 8 clientes prioritários.</span>
+                    </li>
+                    <li>
+                        <strong class="text-white d-block">Campanha de onboarding</strong>
+                        <span>Configure a jornada de boas-vindas automática para novos cadastros.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="glass-panel-light h-100 p-4">
+                <h3 class="h5 text-white mb-3">Insights rápidos</h3>
+                <div class="d-flex flex-column gap-3 text-white-50">
+                    <div>
+                        <span class="status-pill">+35%</span>
+                        <p class="mb-0 mt-2">Conversão de propostas acima da meta mensal.</p>
+                    </div>
+                    <div>
+                        <span class="status-pill">Top 3</span>
+                        <p class="mb-0 mt-2">Segmentos mais engajados: Saúde, Varejo e Educação.</p>
+                    </div>
+                    <div>
+                        <span class="status-pill">98%</span>
+                        <p class="mb-0 mt-2">Taxa de integridade dos cadastros com dados completos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-    <div class="col-md-4">
-        <h2>Web Hosting</h2>
-        <p>You can easily find a web hosting company that offers the right mix of features and price for your applications.</p>
-        <p><a class="btn btn-default" href="https://go.microsoft.com/fwlink/?LinkId=301872">Learn more &raquo;</a></p>
-    </div>
-</div> 
+</div>

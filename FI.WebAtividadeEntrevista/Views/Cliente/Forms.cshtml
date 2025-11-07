@@ -1,90 +1,88 @@
-﻿
-<form id="formCadastro" method="post">
-    <div class="row">
+<form id="formCadastro" method="post" novalidate class="d-flex flex-column gap-4">
+    <input type="hidden" id="Id" name="Id" />
+    <div class="row g-4">
         <div class="col-md-6">
-            <div class="form-group">
-                <label for="Nome">Nome:</label>
-                <input required="required" type="text" class="form-control" id="Nome" name="Nome" placeholder="Ex.: João" maxlength="50">
+            <div class="form-floating">
+                <input required type="text" class="form-control" id="Nome" name="Nome" placeholder="Nome completo" maxlength="50" />
+                <label for="Nome">Nome</label>
             </div>
         </div>
         <div class="col-md-6">
-            <div class="form-group">
-                <label for="Sobrenome">Sobrenome:</label>
-                <input required="required" type="text" class="form-control" id="Sobrenome" name="Sobrenome" placeholder="Ex.: da Silva" maxlength="255">
+            <div class="form-floating">
+                <input required type="text" class="form-control" id="Sobrenome" name="Sobrenome" placeholder="Sobrenome" maxlength="255" />
+                <label for="Sobrenome">Sobrenome</label>
             </div>
         </div>
     </div>
-    <div class="row">
+
+    <div class="row g-4">
         <div class="col-md-6">
-            <div class="form-group">
-                <label for="CPF">CPF:</label>
-                <input required="required" type="text" class="form-control" id="CPF" name="CPF" placeholder="010.011.111-00" maxlength="14">
+            <div class="form-floating">
+                <input required type="text" class="form-control" id="CPF" name="CPF" placeholder="CPF" maxlength="14" />
+                <label for="CPF">CPF</label>
             </div>
         </div>
         <div class="col-md-6">
-            <div class="form-group">
-                <label for="Nacionalidade">Nacionalidade:</label>
-                <input required="required" type="text" class="form-control" id="Nacionalidade" name="Nacionalidade" placeholder="Ex.: brasileira" maxlength="50">
+            <div class="form-floating">
+                <input required type="text" class="form-control" id="Nacionalidade" name="Nacionalidade" placeholder="Nacionalidade" maxlength="50" />
+                <label for="Nacionalidade">Nacionalidade</label>
             </div>
         </div>
     </div>
-    <div class="row">
+
+    <div class="row g-4">
         <div class="col-md-4">
-            <div class="form-group">
-                <label for="CEP">CEP:</label>
-                <input required="required" type="text" class="form-control" id="CEP" name="CEP" placeholder="Ex.: 01011-100" maxlength="9">
+            <div class="form-floating">
+                <input required type="text" class="form-control" id="CEP" name="CEP" placeholder="CEP" maxlength="9" />
+                <label for="CEP">CEP</label>
             </div>
         </div>
         <div class="col-md-4">
-            <div class="form-group">
-                <label for="Estado">Estado:</label>
-                <select required="required" id="Estado" class="form-control" name="Estado">
+            <div class="form-floating">
+                <select required id="Estado" class="form-select" name="Estado" aria-label="Estado">
                     <option value="">Selecione</option>
                     <option value="SP">São Paulo</option>
                     <option value="PE">Pernambuco</option>
+                    <option value="RJ">Rio de Janeiro</option>
+                    <option value="MG">Minas Gerais</option>
                 </select>
+                <label for="Estado">Estado</label>
             </div>
         </div>
         <div class="col-md-4">
-            <div class="form-group">
-                <label for="Cidade">Cidade:</label>
-                <input required="required" type="text" class="form-control" id="Cidade" name="Cidade" maxlength="50" placeholder="Ex.: São Paulo">
+            <div class="form-floating">
+                <input required type="text" class="form-control" id="Cidade" name="Cidade" maxlength="50" placeholder="Cidade" />
+                <label for="Cidade">Cidade</label>
             </div>
         </div>
     </div>
 
-    <div class="row">
-        <div class="col-md-12">
-            <div class="form-group">
-                <label for="Logradouro">Logradouro:</label>
-                <input required="required" type="text" class="form-control" id="Logradouro" name="Logradouro" placeholder="Ex.: Rua Boa Vista 253" maxlength="500">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="form-floating">
+                <input required type="text" class="form-control" id="Logradouro" name="Logradouro" placeholder="Logradouro" maxlength="500" />
+                <label for="Logradouro">Logradouro</label>
             </div>
         </div>
     </div>
 
-    <div class="row">
+    <div class="row g-4">
         <div class="col-md-6">
-            <div class="form-group">
-                <label for="Email">E-mail:</label>
-                <input required="required" type="text" class="form-control" id="Email" name="Email" placeholder="Ex.: email@email.com" maxlength="2079">
+            <div class="form-floating">
+                <input required type="email" class="form-control" id="Email" name="Email" placeholder="email@dominio.com" maxlength="2079" />
+                <label for="Email">E-mail</label>
             </div>
         </div>
         <div class="col-md-6">
-            <div class="form-group">
-                <label for="Telefone">Telefone:</label>
-                <input required="required" type="tel" class="form-control" id="Telefone" name="Telefone" placeholder="Ex.: (11) 2020-3030" maxlength="15">
+            <div class="form-floating">
+                <input required type="tel" class="form-control" id="Telefone" name="Telefone" placeholder="(11) 2020-3030" maxlength="15" />
+                <label for="Telefone">Telefone</label>
             </div>
         </div>
     </div>
 
-    <div class="row">
-        <div class="col-lg-12">
-            <div class="pull-right">
-                <button type="submit" class="btn btn-sm btn-success">Salvar</button>
-                @Html.ActionLink("Voltar", "Index", "Cliente", new { }, new { @class = "btn btn-sm btn-danger" })
-            </div>
-        </div>
+    <div class="form-actions pt-3 mt-2 d-flex flex-column flex-md-row justify-content-end gap-2">
+        <button type="submit" class="btn btn-gradient px-4">Salvar alterações</button>
+        @Html.ActionLink("Cancelar", "Index", "Cliente", new { }, new { @class = "btn btn-outline-light px-4" })
     </div>
-
-
 </form>

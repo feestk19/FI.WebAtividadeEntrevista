@@ -1,14 +1,23 @@
-﻿@model WebAtividadeEntrevista.Models.ClienteModel
+@model WebAtividadeEntrevista.Models.ClienteModel
 @{
     ViewBag.Title = "Alterar Cliente";
 }
+
+<div class="page-hero">
+    <span class="badge text-uppercase mb-3">Edição</span>
+    <h1>Atualizar cadastro</h1>
+    <p>Revise as informações do cliente e mantenha a base sempre alinhada com os dados mais recentes.</p>
+</div>
+
+<div class="form-card">
+    @Html.Partial("Forms")
+</div>
+
 @section scripts{
-<script>
+    <script>
         var urlPost = '@Url.Action("Alterar", "Cliente", new { area = "" })';
         var obj = @Html.Raw(Json.Encode(Model));
         var urlRetorno = '@Url.Action("Index", "Cliente", new { area = "" })';
-</script>
+    </script>
     @Scripts.Render("~/bundles/altClientes")
 }
-<h2>@Html.Raw(ViewBag.Title)</h2>
-@Html.Partial("Forms")

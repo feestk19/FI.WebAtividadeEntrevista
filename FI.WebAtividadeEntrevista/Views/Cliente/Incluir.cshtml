@@ -1,12 +1,20 @@
-﻿
 @{
     ViewBag.Title = "Cadastrar Cliente";
 }
+
+<div class="page-hero">
+    <span class="badge text-uppercase mb-3">Novo cadastro</span>
+    <h1>Adicionar cliente</h1>
+    <p>Crie um cadastro completo com dados de contato, endereço e documentos para iniciar o relacionamento com seu cliente.</p>
+</div>
+
+<div class="form-card">
+    @Html.Partial("Forms")
+</div>
+
 @section scripts{
     <script>
         var urlPost = '@Url.Action("Incluir", "Cliente", new { area = "" })';
     </script>
     @Scripts.Render("~/bundles/clientes")
 }
-<h2>@Html.Raw(ViewBag.Title)</h2>
-@Html.Partial("Forms")
