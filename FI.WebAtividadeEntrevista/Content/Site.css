@@ -1,11 +1,297 @@
-﻿body {
-    padding-top: 50px;
-    padding-bottom: 20px;
+:root {
+    --atlas-primary: #6366f1;
+    --atlas-primary-dark: #4f46e5;
+    --atlas-accent: #22d3ee;
+    --atlas-surface: rgba(15, 23, 42, 0.75);
+    --atlas-surface-light: rgba(255, 255, 255, 0.08);
+    --atlas-text: #0f172a;
+    --atlas-text-muted: rgba(15, 23, 42, 0.65);
+    --atlas-glass-border: rgba(255, 255, 255, 0.35);
+    --atlas-gradient: linear-gradient(135deg, #1f2937 0%, #111827 45%, #312e81 100%);
 }
 
-/* Set padding to keep content from hitting the edges */
-.body-content {
-    padding-left: 15px;
-    padding-right: 15px;
+* {
+    box-sizing: border-box;
 }
 
+body.app-shell {
+    min-height: 100vh;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--atlas-gradient);
+    color: #fff;
+}
+
+.app-navbar {
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--atlas-glass-border);
+}
+
+.navbar-brand {
+    font-size: 1.35rem;
+}
+
+.nav-pills .nav-link {
+    color: rgba(255, 255, 255, 0.75);
+    border-radius: 999px;
+    padding-inline: 1rem;
+    transition: all 0.2s ease-in-out;
+}
+
+.nav-pills .nav-link:hover,
+.nav-pills .nav-link:focus,
+.nav-pills .nav-link.active {
+    color: #fff;
+    background: rgba(99, 102, 241, 0.25);
+}
+
+.brand-avatar {
+    width: 48px;
+    height: 48px;
+    background: rgba(99, 102, 241, 0.2);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.user-initials {
+    display: inline-flex;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.bg-gradient {
+    background: var(--atlas-gradient);
+}
+
+.app-content {
+    min-height: 70vh;
+}
+
+.glass-panel {
+    background: rgba(15, 23, 42, 0.65);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 20px 35px rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(24px);
+}
+
+.glass-panel-light {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.page-hero {
+    margin-bottom: 2.5rem;
+    color: #fff;
+}
+
+.page-hero .badge {
+    background: rgba(34, 211, 238, 0.18);
+    color: #22d3ee;
+    border-radius: 999px;
+    letter-spacing: 0.08em;
+}
+
+.page-hero h1 {
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.page-hero p {
+    color: rgba(255, 255, 255, 0.75);
+    max-width: 640px;
+}
+
+.metric-card {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.metric-card h3 {
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.metric-card strong {
+    font-size: 2rem;
+    color: #fff;
+    display: block;
+    margin-top: 0.5rem;
+}
+
+.data-toolbar {
+    gap: 1rem;
+}
+
+.data-toolbar .form-control,
+.data-toolbar .form-select {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #fff;
+}
+
+.data-toolbar .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.table-modern {
+    color: #fff;
+}
+
+.table-modern thead th {
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.65);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.table-modern tbody tr {
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.table-modern tbody tr:hover {
+    transform: translateX(4px);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.table-modern tbody td {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    vertical-align: middle;
+}
+
+.status-pill {
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    background: rgba(34, 211, 238, 0.18);
+    color: #22d3ee;
+}
+
+.table-modern .action-link {
+    background: rgba(99, 102, 241, 0.2);
+    border: 1px solid rgba(99, 102, 241, 0.4);
+    color: #fff;
+    border-radius: 999px;
+    padding: 0.45rem 0.95rem;
+    transition: all 0.2s ease-in-out;
+}
+
+.table-modern .action-link:hover {
+    background: rgba(99, 102, 241, 0.35);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.empty-state .emoji {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.pagination-modern .page-link {
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+
+.pagination-modern .page-item.active .page-link {
+    background: var(--atlas-primary);
+    border-color: var(--atlas-primary);
+}
+
+.form-card {
+    background: rgba(15, 23, 42, 0.7);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 24px 45px rgba(15, 23, 42, 0.4);
+    padding: 2.5rem;
+}
+
+.form-card h2 {
+    font-weight: 600;
+    color: #fff;
+}
+
+.form-floating > label {
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.form-floating > .form-control,
+.form-floating > .form-select {
+    background: rgba(15, 23, 42, 0.6);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.form-floating > .form-control::placeholder {
+    color: transparent;
+}
+
+.form-floating > .form-control:focus,
+.form-floating > .form-select:focus {
+    border-color: rgba(99, 102, 241, 0.8);
+    box-shadow: 0 0 0 0.25rem rgba(99, 102, 241, 0.15);
+}
+
+.form-actions {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.btn-gradient {
+    background: linear-gradient(135deg, var(--atlas-primary) 0%, var(--atlas-accent) 100%);
+    border: none;
+    color: #fff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-gradient:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 15px 35px rgba(79, 70, 229, 0.45);
+}
+
+.app-footer {
+    background: rgba(15, 23, 42, 0.7);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.toast-container .toast {
+    background: rgba(15, 23, 42, 0.95);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.toast-container .toast .toast-header {
+    background: transparent;
+    color: #fff;
+}
+
+@media (max-width: 767.98px) {
+    .form-card {
+        padding: 1.75rem;
+    }
+
+    .app-navbar .navbar-brand {
+        font-size: 1.15rem;
+    }
+}
